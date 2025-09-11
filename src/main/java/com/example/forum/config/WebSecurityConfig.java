@@ -33,6 +33,7 @@ public class WebSecurityConfig {
         return http.csrf(AbstractHttpConfigurer::disable) // disable csrf because cookies are not used
             .cors(cors->cors.configurationSource(configurationSource()))
             .authorizeHttpRequests(auth -> auth.requestMatchers("/login").permitAll()
+                .requestMatchers("/error").permitAll()
                 .requestMatchers("/v3/docs").permitAll()
                 .requestMatchers(HttpMethod.DELETE, "/api/**").hasRole("ADMIN")
                 //.requestMatchers("/api/users/**").permitAll()
